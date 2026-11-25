@@ -46,6 +46,12 @@ toolPrepareUCD <- function(x, subtype) {
   weight[is.na(fe), fe := 1]
 
   dt <- magpie2dt(x)
+  # LDV 4W classes that are absent in a country are mapped to the nearest present class, e.g. Mini Car to
+  # Small Car and Van to Large Car in Europe (declared in mapCountrySpecificVehicleTypes.csv, see toolVehicleClassPresence)
+  mappingUCD <- mappingUCD[rep(seq_len(.N), times = length(unique(dt$region)))]
+  mappingUCD[, region := rep(unique(dt$region), each = nrow(mappingUCDraw))]
+  mappingUCD <- toolRemapLDV4Wclasses(mappingUCD)
+  setkey(mappingUCD, region, UCD_sector, mode, size_class, UCD_technology, UCD_fuel)
   setkey(dt, region, UCD_sector, mode, size_class, UCD_technology, UCD_fuel, period)
   setkey(weight, region, UCD_sector, mode, size_class, UCD_technology, UCD_fuel)
   if (subtype %in% c("energyIntensity", "loadFactor", "CAPEX", "nonFuelOPEX",

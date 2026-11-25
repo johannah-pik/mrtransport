@@ -27,6 +27,9 @@ toolPrepareGCAM <- function(x, subtype) {
   mappingGCAM <- mappingGCAMraw[rep(seq_len(.N), times = length(regions))]
   mappingGCAM[, region := rep(regions, each = nrow(mappingGCAMraw))]
   mappingGCAM[region == "IND" & GCAMsubsector == "Three-Wheeler", univocalName := "Rickshaw"]
+  # LDV 4W classes that are absent in a country are mapped to the nearest present class, e.g. Mini Car to
+  # Small Car and Van to Large Car in Europe (declared in mapCountrySpecificVehicleTypes.csv, see toolVehicleClassPresence)
+  mappingGCAM <- toolRemapLDV4Wclasses(mappingGCAM)
 
   switch(
     subtype,
@@ -76,7 +79,7 @@ toolPrepareGCAM <- function(x, subtype) {
       dt <- dt[!is.na(univocalName)]
       dt <- dt[, .(value = sum(value * esdem) / sum(esdem)),
                by = c("region", "univocalName", "technology", "variable", "unit", "period")]
-      dt[, unit := ifelse(grepl("Truck.*|Freight Rail|.*Ship", univocalName), "t/veh", "p/veh")]
+      dt[, unit := ifelse(grepl("^Truck|Freight Rail|Ship", univocalName), "t/veh", "p/veh")]
       dt <- dt[, c("region", "period", "univocalName", "technology", "variable", "unit", "value")]
       setkey(dt, region, period, univocalName, technology, variable, unit)
     },
