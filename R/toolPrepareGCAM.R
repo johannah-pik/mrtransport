@@ -41,9 +41,8 @@ toolPrepareGCAM <- function(x, subtype) {
 
       setnames(dt, c("tranSubsector", "stub_technology"), c("subsector", "technology"))
       dt <- weight[dt, on = c("region", "period", "subsector", "technology")]
-      # some technologies have zero or no demand for certain countries
-      # -> set to 1 so that they are equally considered
-      dt[is.na(esdem) | esdem == 0, esdem := 1]
+      # technologies without demand are weighted with the demand of their source class
+      dt <- toolFillClassWeights(dt, "esdem", c("region", "period", "supplysector", "subsector"))
 
       dt <- mappingGCAM[dt, on = c(
         GCAMsector = "sector", GCAMsubsector = "subsector", GCAMtechnology = "technology", region = "region"
@@ -68,9 +67,8 @@ toolPrepareGCAM <- function(x, subtype) {
 
       setnames(dt, c("tranSubsector", "stub_technology"), c("subsector", "technology"))
       dt <- weight[dt, on = c("region", "period", "subsector", "technology")]
-      # some technologies have zero or no demand for certain countries
-      # -> set to 1 so that they are equally considered
-      dt[is.na(esdem) | esdem == 0, esdem := 1]
+      # technologies without demand are weighted with the demand of their source class
+      dt <- toolFillClassWeights(dt, "esdem", c("region", "period", "supplysector", "subsector"))
 
       dt <- mappingGCAM[dt, on = c(
         GCAMsector = "sector", GCAMsubsector = "subsector", GCAMtechnology = "technology", region = "region"
