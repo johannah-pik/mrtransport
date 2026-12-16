@@ -126,7 +126,7 @@ toolCheckLDV4WclassPresence <- function(esDemand, regionMap, threshold = 0.025) 
   shares[, share := value / sum(value), by = regionCode21]
   below <- shares[share < threshold]
   if (nrow(below) > 0) {
-    stop("LDV 4W class presence rule violated (see ?toolLDV4WclassPresence): ",
+    stop("LDV 4W class presence rule violated (see the help page of toolLDV4WclassPresence()): ",
          paste0(below$univocalName, " in ", below$regionCode21, " holds ", signif(100 * below$share, 2),
                 " % of the 2010 LDV 4W demand", collapse = "; "), ".")
   }

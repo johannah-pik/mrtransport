@@ -66,7 +66,7 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
   completeDataSet[, spatial := NULL]
   # mapCountrySpecificVehicleTypes.csv declares the vehicle types of every country (the country specific decision
   # tree); the input data are checked against it. The LDV 4W rows follow the presence rule documented in
-  # ?toolLDV4WclassPresence (checked below for the historical energy service demand).
+  # the help page of toolLDV4WclassPresence() (checked below for the historical energy service demand).
   mapCountrySpecificVehicleTypes <- fread(system.file("extdata/mapCountrySpecificVehicleTypes.csv",
                                                       package = "mrtransport", mustWork = TRUE))
 
@@ -264,7 +264,7 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       esDemandRaw <- toolMergeHistESdemand(data, filterEntries, countriesTRACCS)
 
       # Reminder when sources change: every LDV 4W class must hold at least 2.5 % of the 2010 LDV 4W demand of its
-      # EDGE-T region (presence rule, see ?toolLDV4WclassPresence)
+      # EDGE-T region (presence rule, see the help page of toolLDV4WclassPresence())
       toolCheckLDV4WclassPresence(esDemandRaw, ISOcountriesMap)
 
       esDemand <- toolAdjustEsDemand(esDemandRaw, ISOcountriesMap, completeDataSet, filterEntries, data)

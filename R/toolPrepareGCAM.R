@@ -28,7 +28,8 @@ toolPrepareGCAM <- function(x, subtype) {
   mappingGCAM[, region := rep(regions, each = nrow(mappingGCAMraw))]
   mappingGCAM[region == "IND" & GCAMsubsector == "Three-Wheeler", univocalName := "Rickshaw"]
   # LDV 4W classes that are absent in a country are mapped to the nearest present class, e.g. Mini Car to
-  # Small Car and Van to Large Car in Europe (declared in mapCountrySpecificVehicleTypes.csv, see ?toolLDV4WclassPresence)
+  # Small Car and Van to Large Car in Europe (declared in mapCountrySpecificVehicleTypes.csv, see the help page of
+  # toolLDV4WclassPresence())
   mappingGCAM <- toolRemapLDV4Wclasses(mappingGCAM)
 
   switch(
