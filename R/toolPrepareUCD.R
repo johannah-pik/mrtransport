@@ -47,7 +47,7 @@ toolPrepareUCD <- function(x, subtype) {
 
   dt <- magpie2dt(x)
   # LDV 4W classes that are absent in a country are mapped to the nearest present class, e.g. Mini Car to
-  # Small Car and Van to Large Car in Europe (declared in mapCountrySpecificVehicleTypes.csv, see toolVehicleClassPresence)
+  # Small Car and Van to Large Car in Europe (declared in mapCountrySpecificVehicleTypes.csv, see ?toolLDV4WclassPresence)
   mappingUCD <- mappingUCD[rep(seq_len(.N), times = length(unique(dt$region)))]
   mappingUCD[, region := rep(unique(dt$region), each = nrow(mappingUCDraw))]
   mappingUCD <- toolRemapLDV4Wclasses(mappingUCD)
