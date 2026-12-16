@@ -7,8 +7,8 @@
 toolCheckLDV4WclassPresence(esDemand, regionMap, threshold = 0.025)
 }
 \arguments{
-\item{esDemand}{data.table with the merged source demand on country level, columns region, period, univocalName,
-value}
+\item{esDemand}{data.table with the historical energy service demand on country level, columns region, period,
+univocalName, value}
 
 \item{regionMap}{data.table with columns region (ISO) and regionCode21}
 

@@ -112,8 +112,8 @@ toolFillLDV4WclassGaps <- function(dt) {
 #' region (see \code{\link{toolLDV4WclassPresence}}).
 #'
 #' @author Johanna Hoppe
-#' @param esDemand data.table with the merged source demand on country level, columns region, period, univocalName,
-#'        value
+#' @param esDemand data.table with the historical energy service demand on country level, columns region, period,
+#'        univocalName, value
 #' @param regionMap data.table with columns region (ISO) and regionCode21
 #' @param threshold minimum share of a class in the 2010 LDV 4W demand of its EDGE-T region
 #' @return invisible data.table with the regional shares of the classes
